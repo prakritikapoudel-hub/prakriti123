@@ -61,13 +61,13 @@ app.whenReady().then(() => {
     return { confirmed: result.response === 0 };
   });
 
-  ipcMain.handle('open-file', async () => {
+  ipcMain.handle('open-file', async (event) => {
     const result = await dialog.showOpenDialog({
       properties: ['openFile'],
-      filters: []
+      filters: [{name: 'Text Files', extensions: ['txt']}]
     });
 
-    if (result.canceled || result.filePaths.length === 0) {
+    if (result.canceled) {
       return { success: false };
     }
 
